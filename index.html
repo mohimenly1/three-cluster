@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مقارنة مستويات الأداء الثلاثة (High / Medium / Low)</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.8;
+            color: #333;
+            background-color: #f5f5f5;
+            padding: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .container {
+            background-color: #ffffff;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            color: #2c3e50;
+            font-size: 2.2em;
+            margin-bottom: 16px;
+            padding-bottom: 14px;
+            border-bottom: 3px solid #3498db;
+        }
+
+        h2 {
+            color: #34495e;
+            font-size: 1.6em;
+            margin-top: 34px;
+            margin-bottom: 14px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #ecf0f1;
+        }
+
+        p { margin-bottom: 12px; text-align: justify; }
+        ul { margin: 12px 0; padding-right: 26px; }
+        li { margin-bottom: 8px; }
+        strong { color: #2c3e50; font-weight: 600; }
+
+        hr { border: none; border-top: 2px solid #ecf0f1; margin: 26px 0; }
+
+        .note {
+            background: #f8f9fa;
+            border-right: 4px solid #3498db;
+            padding: 14px 16px;
+            border-radius: 6px;
+            margin: 14px 0;
+        }
+
+        .cards {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin: 16px 0 6px 0;
+        }
+
+        .card {
+            background: white;
+            padding: 14px 16px;
+            border-radius: 7px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            flex: 1;
+            min-width: 240px;
+            border-right: 4px solid #bdc3c7;
+        }
+
+        .card.low { border-right-color: #e74c3c; background: #fff3f2; }
+        .card.medium { border-right-color: #f39c12; background: #fff7ea; }
+        .card.high { border-right-color: #27ae60; background: #f1fff6; }
+
+        .label { color: #7f8c8d; font-size: 0.9em; margin-bottom: 4px; }
+        .value { font-weight: 700; font-size: 1.25em; color: #2c3e50; }
+        .value.danger { color: #e74c3c; }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 18px 0;
+            font-size: 0.95em;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        th {
+            background-color: #3498db;
+            color: white;
+            padding: 12px;
+            text-align: right;
+            font-weight: 600;
+        }
+
+        td {
+            padding: 10px 12px;
+            border-bottom: 1px solid #ddd;
+            vertical-align: top;
+        }
+
+        tr:nth-child(even) { background-color: #f8f9fa; }
+        tr:hover { background-color: #e8f4f8; }
+
+        .pill {
+            display: inline-block;
+            padding: 2px 10px;
+            border-radius: 999px;
+            font-size: 0.9em;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .pill.low { background: #fde2e0; color: #b3392f; }
+        .pill.medium { background: #ffe9c9; color: #8a5a00; }
+        .pill.high { background: #dff7e9; color: #1e7a45; }
+
+        .img-wrap {
+            margin: 16px 0;
+            background: #fafafa;
+            padding: 14px;
+            border-radius: 8px;
+            border: 1px solid #eee;
+        }
+
+        .img-wrap img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .links {
+            margin-top: 18px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .links a {
+            display: inline-block;
+            background: #3498db;
+            color: white;
+            text-decoration: none;
+            padding: 10px 12px;
+            border-radius: 6px;
+            font-weight: 600;
+        }
+
+        .links a.secondary { background: #2c3e50; }
+
+        @media (max-width: 768px) {
+            body { padding: 10px; }
+            .container { padding: 20px; }
+            h1 { font-size: 1.7em; }
+            h2 { font-size: 1.3em; }
+            table { display: block; overflow-x: auto; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>مقارنة مستويات الأداء الثلاثة (High / Medium / Low)</h1>
+
+        <p>هذه الصفحة تلخّص نتائج تجميع K-Means بعد تحويل الـ <strong>6 Clusters</strong> إلى <strong>3 مستويات أداء</strong> حسب نسبة النجاح في الجامعة (Pass Rate).</p>
+        <div class="note">
+            <p><strong>تعريف المستويات (كما في cluster_summary_3levels.py):</strong></p>
+            <ul>
+                <li><strong>High</strong>: نسبة النجاح في الجامعة <strong>≥ 95%</strong></li>
+                <li><strong>Medium</strong>: نسبة النجاح في الجامعة <strong>بين 60% و أقل من 95%</strong></li>
+                <li><strong>Low</strong>: نسبة النجاح في الجامعة <strong>&lt; 60%</strong></li>
+            </ul>
+        </div>
+
+        <h2>لماذا يظهر "أداء منخفض" بنسبة 0%؟</h2>
+        <p>هذا ليس خطأ في ملف <strong>cluster_summary_3levels.py</strong> بحد ذاته، بل نتيجة مباشرة من البيانات الملخّصة في <strong>outputs/cluster_summary.csv</strong>:</p>
+        <ul>
+            <li>في <strong>Cluster 1</strong> عدد السجلات <strong>16,265</strong> ونسبة النجاح في الجامعة <strong>0.00%</strong>.</li>
+            <li>تم حساب <strong>pass_rate</strong> في <strong>analysis_pipeline.py</strong> بهذه المعادلة: <strong>متوسط (Pass or fail? == "Successful") × 100</strong>. إذا لم توجد أي قيمة "Successful" داخل هذا الـ Cluster فستكون النتيجة <strong>0%</strong>.</li>
+        </ul>
+        <div class="note">
+            <p><strong>متى نعتبره "مشكلة بيانات"؟</strong></p>
+            <ul>
+                <li>إذا كانت قيم عمود <strong>Pass or fail?</strong> غير موحّدة (مثل اختلاف الكتابة/مسافات/لغة مختلفة) بحيث لا تُطابق "Successful".</li>
+                <li>إذا كان تعريف النجاح/الرسوب في المصدر مختلفًا عن "Successful/Failed".</li>
+                <li>غير ذلك: غالبًا هذا يعني أن هذا الـ Cluster يمثل شريحة طلاب كلهم راسبون فعلاً وفق تعريف البيانات.</li>
+            </ul>
+        </div>
+
+        <h2>ملخص سريع (أرقام فعلية من outputs/cluster_summary.csv)</h2>
+        <div class="cards">
+            <div class="card low">
+                <div class="label">Low Performance | أداء منخفض</div>
+                <div class="value danger">0.00% نجاح جامعة</div>
+                <div class="label">السجلات</div>
+                <div class="value">16,265 (≈14.2%)</div>
+                <div class="label">متوسط نجاح الثانوية</div>
+                <div class="value">74.55%</div>
+                <div class="label">العناقيد الداخلة</div>
+                <div class="value">[1]</div>
+            </div>
+
+            <div class="card medium">
+                <div class="label">Medium Performance | أداء متوسط</div>
+                <div class="value">76.81% نجاح جامعة</div>
+                <div class="label">السجلات</div>
+                <div class="value">28,311 (≈24.8%)</div>
+                <div class="label">متوسط نجاح الثانوية</div>
+                <div class="value">75.69%</div>
+                <div class="label">العناقيد الداخلة</div>
+                <div class="value">[0, 4, 5]</div>
+            </div>
+
+            <div class="card high">
+                <div class="label">High Performance | أداء عالٍ</div>
+                <div class="value">99.98% نجاح جامعة</div>
+                <div class="label">السجلات</div>
+                <div class="value">69,663 (≈61.0%)</div>
+                <div class="label">متوسط نجاح الثانوية</div>
+                <div class="value">80.10%</div>
+                <div class="label">العناقيد الداخلة</div>
+                <div class="value">[2, 3]</div>
+            </div>
+        </div>
+
+        <h2>جدول المقارنة</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>المستوى</th>
+                    <th>العناقيد (Clusters)</th>
+                    <th>عدد السجلات</th>
+                    <th>متوسط نجاح الثانوية</th>
+                    <th>نسبة نجاح الجامعة</th>
+                    <th>تفسير مختصر</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><span class="pill low">Low | أداء منخفض</span></td>
+                    <td>[1]</td>
+                    <td>16,265 (≈14.2%)</td>
+                    <td>74.55%</td>
+                    <td style="color:#e74c3c; font-weight:700;">0.00%</td>
+                    <td>شريحة حرجة: وفق البيانات الحالية لا يوجد أي "Successful" داخل هذا المستوى.</td>
+                </tr>
+                <tr>
+                    <td><span class="pill medium">Medium | أداء متوسط</span></td>
+                    <td>[0, 4, 5]</td>
+                    <td>28,311 (≈24.8%)</td>
+                    <td>75.69%</td>
+                    <td>76.81%</td>
+                    <td>النتيجة العامة مقبولة، مع وجود تحسينات ممكنة حسب تخصص/مدينة/سنة تسجيل.</td>
+                </tr>
+                <tr>
+                    <td><span class="pill high">High | أداء عالٍ</span></td>
+                    <td>[2, 3]</td>
+                    <td>69,663 (≈61.0%)</td>
+                    <td>80.10%</td>
+                    <td>99.98%</td>
+                    <td>أفضل شريحة: شبه نجاح كامل، ويمكن استخدامها كنموذج للمقارنة وتحسين باقي الشرائح.</td>
+                </tr>
+            </tbody>
+        </table>
+        <div class="note">
+            <p><strong>ملاحظة مهمة:</strong> مستوى <strong>Medium</strong> يحتوي على Cluster صغير جدًا (Cluster 4 = 18 سجل فقط)، لذا تأثيره على المتوسطات محدود لكنه موجود.</p>
+        </div>
+
+        <h2>الرسم التوضيحي</h2>
+        <p>الصورة التالية هي ناتج التجميع إلى 3 مستويات (من ملف <strong>outputs/cluster_summary2.png</strong>):</p>
+        <div class="img-wrap">
+            <img src="outputs/cluster_summary2.png" alt="K-Means Summary: 3 Performance Levels">
+        </div>
+
+        <!-- <div class="links">
+            <a class="secondary" href="index.html">فتح شرح الـ 6 Clusters (index.html)</a>
+            <a href="outputs/cluster_summary.csv">فتح cluster_summary.csv</a>
+        </div> -->
+    </div>
+</body>
+</html>
+

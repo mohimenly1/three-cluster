@@ -1,0 +1,95 @@
+================================================================================
+قسم النتائج والتحليل
+Results and Analysis Section
+================================================================================
+
+1. نظرة عامة على البيانات
+1.1 Overview of Data
+--------------------------------------------------------------------------------
+بعد تطبيق مرحلة المعالجة المسبقة للبيانات، تم تحليل 114,239 سجل.
+بلغت نسبة النجاح الإجمالية 80.0% من إجمالي السجلات.
+
+2. نتائج تطبيق خوارزمية Apriori قبل التجميع
+2. Results of Apriori Algorithm Application Before Clustering
+--------------------------------------------------------------------------------
+تم استخراج 30 قاعدة ارتباط قوية.
+
+2.1 القاعدة 1 (Rule 1)
+السوابق: Pass_or_fail?=Failed, School_system=regular, Secondary_system=High_school, rate_band_success_rate_band=<70
+النتائج: Success_sign=ر, bucket_birth_bucket=>=1996, bucket_registration_bucket=>=2015
+الدعم: 0.0503 (5.03%)
+الثقة: 0.9531 (95.31%)
+الرفع: 7.16
+الرافعة: 0.0433
+الاقتناع: 18.47
+
+2.2 القاعدة 2 (Rule 2)
+السوابق: Pass_or_fail?=Failed, School_system=regular, Secondary_system=High_school, rate_band_success_rate_band=<70
+النتائج: Success_sign=ر, bucket_birth_bucket=>=1996
+الدعم: 0.0503 (5.03%)
+الثقة: 0.9531 (95.31%)
+الرفع: 7.16
+الرافعة: 0.0433
+الاقتناع: 18.46
+
+2.3 القاعدة 3 (Rule 3)
+السوابق: Pass_or_fail?=Failed, School_system=regular, Secondary_system=High_school, bucket_registration_bucket=>=2015, rate_band_success_rate_band=<70
+النتائج: Success_sign=ر, bucket_birth_bucket=>=1996
+الدعم: 0.0503 (5.03%)
+الثقة: 0.9531 (95.31%)
+الرفع: 7.16
+الرافعة: 0.0433
+الاقتناع: 18.46
+
+3. نتائج تطبيق خوارزمية K-Means للتجميع
+3. Results of K-Means Clustering Algorithm Application
+--------------------------------------------------------------------------------
+تم تقسيم البيانات إلى 6 عناقيد متجانسة.
+
+4. نتائج تطبيق خوارزمية Apriori بعد التجميع
+4. Results of Apriori Algorithm Application After Clustering
+--------------------------------------------------------------------------------
+تم استخراج 100 قاعدة ارتباط أكثر تخصصاً.
+
+4.1.1 القاعدة 1 بعد التجميع (Post-Clustering Rule 1)
+العنقود: 5
+السوابق: Gender=Male, Success_sign=ر, bucket_birth_bucket=>=1996, rate_band_success_rate_band=<70
+النتائج: Pass_or_fail?=Failed, Secondary_system=High_school
+الدعم: 0.0210 (2.10%)
+الثقة: 0.8860 (88.60%)
+الرفع: 22.06
+الرافعة: 0.0201
+الاقتناع: 8.42
+
+4.1.2 القاعدة 2 بعد التجميع (Post-Clustering Rule 2)
+العنقود: 5
+السوابق: Gender=Male, School_system=Affiliate, Success_sign=ر, bucket_birth_bucket=>=1996, rate_band_success_rate_band=<70
+النتائج: Pass_or_fail?=Failed, Secondary_system=High_school
+الدعم: 0.0210 (2.10%)
+الثقة: 0.8860 (88.60%)
+الرفع: 22.06
+الرافعة: 0.0201
+الاقتناع: 8.42
+
+4.1.3 القاعدة 3 بعد التجميع (Post-Clustering Rule 3)
+العنقود: 5
+السوابق: Gender=Male, Success_sign=ر, bucket_birth_bucket=>=1996, rate_band_success_rate_band=<70
+النتائج: Pass_or_fail?=Failed, School_system=Affiliate, Secondary_system=High_school
+الدعم: 0.0210 (2.10%)
+الثقة: 0.8860 (88.60%)
+الرفع: 22.06
+الرافعة: 0.0201
+الاقتناع: 8.42
+
+5. مقارنة النتائج قبل وبعد التجميع
+5. Comparison of Results Before and After Clustering
+--------------------------------------------------------------------------------
+قبل التجميع: 30 قاعدة، متوسط الثقة: 0.91، متوسط الرفع: 7.56
+بعد التجميع: 100 قاعدة، متوسط الثقة: 0.75، متوسط الرفع: 12.45
+
+6. الاستنتاجات والتوصيات
+6. Conclusions and Recommendations
+--------------------------------------------------------------------------------
+1. تأثير التجميع الإيجابي: تطبيق K-Means قبل Apriori أدى إلى تحسين جودة القواعد.
+2. اكتشاف أنماط متخصصة: القواعد بعد التجميع كشفت عن أنماط أكثر تخصصاً ودقة.
+3. تحديد الشرائح الحرجة: العنقود 1 يحتاج تدخل عاجل.

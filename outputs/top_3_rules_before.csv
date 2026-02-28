@@ -1,0 +1,4 @@
+antecedents,consequents,support,confidence,lift,leverage,conviction
+"Pass_or_fail?=Failed, School_system=regular, Secondary_system=High_school, rate_band_success_rate_band=<70","Success_sign=ر, bucket_birth_bucket=>=1996, bucket_registration_bucket=>=2015",0.0502893057537268,0.9530524220305242,7.164764124792384,0.0432703299887453,18.466993737046906
+"Pass_or_fail?=Failed, School_system=regular, Secondary_system=High_school, rate_band_success_rate_band=<70","Success_sign=ر, bucket_birth_bucket=>=1996",0.0502893057537268,0.9530524220305242,7.157228217219632,0.0432629396483768,18.46401046816578
+"Pass_or_fail?=Failed, School_system=regular, Secondary_system=High_school, bucket_registration_bucket=>=2015, rate_band_success_rate_band=<70","Success_sign=ر, bucket_birth_bucket=>=1996",0.0502893057537268,0.9530524220305242,7.157228217219632,0.0432629396483768,18.46401046816578

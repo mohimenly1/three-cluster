@@ -1,0 +1,4 @@
+cluster_id,antecedents,consequents,support,confidence,lift,leverage,conviction
+5,"Gender=Male, Success_sign=ر, bucket_birth_bucket=>=1996, rate_band_success_rate_band=<70","Pass_or_fail?=Failed, Secondary_system=High_school",0.0210153974198918,0.8859649122807018,22.06190346332152,0.0200628324041473,8.417074810333244
+5,"Gender=Male, School_system=Affiliate, Success_sign=ر, bucket_birth_bucket=>=1996, rate_band_success_rate_band=<70","Pass_or_fail?=Failed, Secondary_system=High_school",0.0210153974198918,0.8859649122807018,22.06190346332152,0.0200628324041473,8.417074810333244
+5,"Gender=Male, Success_sign=ر, bucket_birth_bucket=>=1996, rate_band_success_rate_band=<70","Pass_or_fail?=Failed, School_system=Affiliate, Secondary_system=High_school",0.0210153974198918,0.8859649122807018,22.06190346332152,0.0200628324041473,8.417074810333244
